@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090811">
+<title>NizAnime | Your Anime World</title>
+<style>
+  :root {
+    --bg: #090811;
+    --bg-soft: rgba(18, 15, 34, 0.88);
+    --panel: rgba(24, 20, 46, 0.86);
+    --line: rgba(255, 255, 255, 0.11);
+    --text: #f7f5ff;
+    --muted: #b6aecf;
+    --purple: #9b4dff;
+    --pink: #ff6ec7;
+    --sky: #7cc6ff;
+    --gold: #ffbe3b;
+    --danger: #ff4d6d;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+
+  body.light-mode {
+    --bg: #f4f2fb;
+    --bg-soft: rgba(255, 255, 255, 0.92);
+    --panel: rgba(255, 255, 255, 0.94);
+    --line: rgba(20, 15, 45, 0.12);
+    --text: #17122b;
+    --muted: #5f577a;
+    --shadow: 0 10px 25px rgba(25, 20, 60, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* طبقة الألوان المتغيرة (بنفسجي / وردي / أزرق خفيف) فوق الأسود */
+  body:not(.light-mode)::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(155, 77, 255, 0.28), transparent 42%),
+      radial-gradient(circle at 82% 22%, rgba(124, 198, 255, 0.22), transparent 44%),
+      radial-gradient(circle at 50% 78%, rgba(255, 110, 199, 0.20), transparent 48%);
+    animation: auraShift 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes auraShift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: hue-rotate(0deg);
+    }
+    50% {
+      transform: translate3d(-2%, 2%, 0) scale(1.04);
+      filter: hue-rotate(22deg);
+    }
+    100% {
+      transform: translate3d(2%, -2%, 0) scale(1.02);
+      filter: hue-rotate(-18deg);
+    }
+  }
+
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 8, 17, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.light-mode header { background: rgba(255, 255, 255, 0.9); }
+
+  .navbar {
+    max-width: 1280px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); flex-shrink: 0; }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple), var(--pink), var(--sky));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-text strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #d2a8ff, #ff9ad5, #9bd4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  body.light-mode .brand-text strong {
+    background: none;
+    -webkit-text-fill-color: #6b2fd6;
+  }
+
+  .brand-text span { display: block; font-size: 10px; color: var(--muted); }
+
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+
+  .nav-btn {
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: 0.2s;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(155, 77, 255, 0.28), rgba(255, 110, 199, 0.22));
+  }
+
+  .nav-actions { margin-right: auto; display: flex; align-items: center; gap: 10px; }
+
+  .search-box { position: relative; width: 210px; }
+
+  .search-box input {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 8px 34px 8px 14px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .search-box input:focus { border-color: var(--pink); }
+
+  .search-box svg {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .container { max-width: 1280px; margin: auto; padding: 20px; }
+  .view-section { display: none; animation: fadeIn 0.25s ease; }
+  .view-section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-slider {
+    position: relative;
+    height: 340px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+    display: flex;
+    align-items: center;
+    padding: 36px 60px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .slide.active { opacity: 1; pointer-events: auto; }
+
+  .slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(124, 198, 255, 0.14) 0%, rgba(155, 77, 255, 0.24) 45%, rgba(9, 8, 17, 0.94) 85%);
+  }
+
+  .slide-content { position: relative; z-index: 2; max-width: 530px; }
+
+  .slide-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, rgba(155, 77, 255, 0.35), rgba(255, 110, 199, 0.3));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .slide-title { font-size: 36px; font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 8px; }
+  .slide-desc {
+    font-size: 14px;
+    color: #ece7fa;
+    margin-bottom: 18px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(155, 77, 255, 0.35);
+  }
+
+  .slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(9, 8, 17, 0.72);
+    border: 1px solid var(--line);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .slider-arrow.prev { right: 14px; }
+  .slider-arrow.next { left: 14px; }
+
+  .slider-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 8px; }
+  .dot { width: 10px; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); }
+  .dot.active { width: 24px; background: var(--pink); }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .section-title { font-size: 20px; font-weight: 800; }
+  .genre-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pill:hover, .pill.active {
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .anime-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+
+  .anime-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .anime-card:hover { transform: translateY(-5px); border-color: var(--pink); }
+
+  .card-poster { position: relative; aspect-ratio: 3 / 4.1; overflow: hidden; }
+  .card-poster img { width: 100%; height: 100%; object-fit: cover; }
+
+  .card-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(124, 198, 255, 0.08) 0%, rgba(9, 8, 17, 0.95) 100%);
+  }
+
+  .card-rating {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(9, 8, 17, 0.82);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .card-status {
+    position: absolute;
+    top: 38px;
+    left: 10px;
+    background: rgba(124, 198, 255, 0.2);
+    border: 1px solid rgba(124, 198, 255, 0.45);
+    color: var(--sky);
+    padding: 2px 7px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .card-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(9, 8, 17, 0.75);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 2;
+  }
+
+  .card-fav.liked { background: linear-gradient(135deg, var(--purple), var(--pink)); }
+
+  .card-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; text-align: center; }
+  .card-title { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-sub { font-size: 11px; color: #c7bfe0; margin-top: 2px; }
+
+  .schedule-box {
+    margin-top: 34px;
+    background: var(--bg-soft);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+  }
+
+  .days-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .day-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .day-btn.active { background: linear-gradient(90deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; }
+
+  .schedule-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .schedule-item img { width: 44px; height: 58px; object-fit: cover; border-radius: 8px; }
+
+  .watch-box {
+    background: var(--bg-soft);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .breadcrumb button { color: var(--sky); font-weight: 600; }
+
+  .watch-layout { display: grid; grid-template-columns: 1.5fr 200px 1fr; gap: 20px; align-items: start; }
+
+  .player-wrap {
+    background: #05040a;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 16 / 9;
+    position: relative;
+  }
+
+  .player-wrap video, .player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .player-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .player-placeholder::before { content: ""; position: absolute; inset: 0; background: rgba(9, 8, 17, 0.82); }
+  .player-placeholder > * { position: relative; z-index: 2; }
+
+  .watch-poster { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 4.2; }
+  .watch-poster img { width: 100%; height: 100%; object-fit: cover; }
+
+  .watch-details h1 { font-size: 25px; font-weight: 900; margin-bottom: 6px; }
+  .rating-line { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--gold); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .tag {
+    background: rgba(155, 77, 255, 0.2);
+    border: 1px solid rgba(255, 110, 199, 0.35);
+    color: #f3c8ff;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .watch-desc { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .ep-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: block; }
+  .ep-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .ep-btn { padding: 7px 13px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+  .ep-btn.active { background: linear-gradient(90deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; }
+
+  .fav-action-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 11px;
+    background: var(--panel);
+    border: 1px solid var(--pink);
+    color: #ff9ad5;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .fav-action-btn.active { background: linear-gradient(90deg, var(--purple), var(--pink)); color: #fff; }
+
+  .note-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .note-box textarea {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
+    margin-top: 6px;
+    resize: vertical;
+  }
+
+  .admin-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 20px;
+    background: var(--bg-soft);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .admin-sidebar { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .admin-tab { padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--muted); text-align: right; }
+  .admin-tab.active { background: linear-gradient(90deg, var(--purple), var(--pink)); color: #fff; }
+  .admin-main { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .admin-pane { display: none; }
+  .admin-pane.active { display: block; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stat-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .stat-card span { font-size: 13px; color: var(--muted); }
+  .stat-card strong { display: block; font-size: 26px; font-weight: 900; color: var(--sky); margin-top: 4px; }
+
+  .add-form-layout { display: grid; grid-template-columns: 1fr 190px; gap: 20px; align-items: start; }
+  .form-group { margin-bottom: 13px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .form-control {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .poster-preview-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; }
+  .poster-preview-box img { width: 100%; aspect-ratio: 3 / 4.1; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
+
+  .manage-list { display: grid; gap: 10px; }
+  .manage-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+
+  .btn-danger {
+    background: rgba(255, 77, 109, 0.16);
+    color: var(--danger);
+    border: 1px solid rgba(255, 77, 109, 0.35);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 99;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  footer {
+    text-align: center;
+    padding: 24px 20px;
+    margin-top: 36px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 1080px) {
+    .anime-grid { grid-template-columns: repeat(4, 1fr); }
+    .schedule-list { grid-template-columns: repeat(2, 1fr); }
+    .watch-layout { grid-template-columns: 1fr; }
+    .watch-poster { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    .navbar { flex-wrap: wrap; gap: 10px; }
+    .nav-links { order: 3; width: 100%; overflow-x: auto; }
+    .search-box { width: 145px; }
+    .hero-slider { height: 270px; }
+    .slide { padding: 22px 42px; }
+    .slide-title { font-size: 25px; }
+    .anime-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .schedule-list, .admin-layout, .add-form-layout, .stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="brand" onclick="switchView('home'); return false;">
+      <div class="brand-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>NizAnime</strong>
+        <span>Your Anime World</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')">الرئيسية</button>
+      <button class="nav-btn" data-view="catalog" onclick="switchView('catalog')">الأنميات</button>
+      <button class="nav-btn" data-view="favorites" onclick="switchView('favorites')">المفضلة</button>
+      <button class="nav-btn" data-view="admin" onclick="switchView('admin')">لوحة الإدارة</button>
+    </div>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="ابحث عن أنمي..." oninput="handleSearch(this.value)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </div>
+      <button class="icon-btn" id="themeToggle" title="تغيير المظهر" onclick="toggleTheme()">🌙</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section id="view-home" class="view-section active">
+    <div class="hero-slider">
+      <div id="slidesContainer"></div>
+      <button class="slider-arrow prev" onclick="moveSlide(-1)">❯</button>
+      <button class="slider-arrow next" onclick="moveSlide(1)">❮</button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">★ أبرز الأنميات</div>
+      <div class="genre-pills" id="homeGenrePills"></div>
+    </div>
+    <div class="anime-grid" id="homeAnimeGrid"></div>
+
+    <div class="schedule-box">
+      <div class="section-head" style="margin-top:0;">
+        <div class="section-title">📅 جدول المتابعة الأسبوعي</div>
+      </div>
+      <div class="days-bar" id="daysBar"></div>
+      <div class="schedule-list" id="scheduleList"></div>
+    </div>
+  </section>
+
+  <section id="view-catalog" class="view-section">
+    <div class="section-head">
+      <div class="section-title">مكتبة الأنمي</div>
+      <div class="genre-pills" id="catalogGenrePills"></div>
+    </div>
+    <div class="anime-grid" id="catalogAnimeGrid"></div>
+  </section>
+
+  <section id="view-favorites" class="view-section">
+    <div class="section-head">
+      <div class="section-title">قائمة المفضلة</div>
+    </div>
+    <div class="anime-grid" id="favoritesAnimeGrid"></div>
+  </section>
+
+  <section id="view-watch" class="view-section">
+    <div class="watch-box">
+      <div class="breadcrumb">
+        <button onclick="switchView('home')">الرئيسية</button>
+        <span>›</span>
+        <span id="watchCrumbTitle"></span>
+      </div>
+
+      <div class="watch-layout">
+        <div>
+          <div class="player-wrap" id="playerContainer"></div>
+          <div style="margin-top:10px; font-size:13px; color:var(--muted);" id="nowPlayingLabel"></div>
+        </div>
+
+        <div class="watch-poster">
+          <img id="watchPosterImg" src="" alt="Poster">
+        </div>
+
+        <div class="watch-details">
+          <h1 id="watchTitle"></h1>
+          <div class="rating-line">
+            <span>★ <span id="watchRating"></span>/10</span>
+            <span style="color:var(--sky); font-size:13px;" id="watchStatus"></span>
+          </div>
+          <div class="tag-list" id="watchTags"></div>
+          <p class="watch-desc" id="watchDesc"></p>
+
+          <span class="ep-label">الحلقات / المقاطع المضافة:</span>
+          <div class="ep-grid" id="watchEpisodesGrid"></div>
+
+          <button class="fav-action-btn" id="watchFavBtn" onclick="toggleCurrentWatchFav()">♡ إضافة إلى المفضلة</button>
+
+          <div class="note-box">
+            <label for="userNoteInput" style="font-size:12px; font-weight:700; color:var(--muted);">ملاحظتي الشخصية (تُحفظ محلياً):</label>
+            <textarea id="userNoteInput" rows="2" placeholder="اكتب رأيك أو آخر حلقة وصلت إليها..." oninput="saveUserNote(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-admin" class="view-section">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <button class="admin-tab active" data-pane="pane-stats" onclick="switchAdminPane('pane-stats', this)">📊 الإحصائيات</button>
+        <button class="admin-tab" data-pane="pane-add-anime" onclick="switchAdminPane('pane-add-anime', this)">➕ إضافة أنمي</button>
+        <button class="admin-tab" data-pane="pane-manage-anime" onclick="switchAdminPane('pane-manage-anime', this)">🎬 إدارة الأنميات</button>
+        <button class="admin-tab" data-pane="pane-add-ep" onclick="switchAdminPane('pane-add-ep', this)">🎞️ إدارة الحلقات</button>
+        <button class="admin-tab" style="margin-top:auto; color:var(--danger);" onclick="resetAllData()">🔄 استعادة الافتراضي</button>
+      </aside>
+
+      <div class="admin-main">
+        <div id="pane-stats" class="admin-pane active">
+          <h2 style="margin-bottom:14px;">نظرة عامة</h2>
+          <div class="stats-grid">
+            <div class="stat-card"><span>عدد الأنميات</span><strong id="statTotalAnime">0</strong></div>
+            <div class="stat-card"><span>عدد الحلقات</span><strong id="statTotalEps">0</strong></div>
+            <div class="stat-card"><span>في المفضلة</span><strong id="statTotalFavs">0</strong></div>
+          </div>
+          <p style="font-size:13px; color:var(--muted);">أضف أعمالك وملاحظاتك وجدولك الأسبوعي؛ البيانات تُحفظ محلياً على متصفحك دون أي تكلفة.</p>
+        </div>
+
+        <div id="pane-add-anime" class="admin-pane">
+          <h2 style="margin-bottom:14px;">إضافة أنمي جديد</h2>
+          <div class="add-form-layout">
+            <div>
+              <div class="form-group">
+                <label>اسم الأنمي</label>
+                <input type="text" id="inAnimeTitle" class="form-control" placeholder="مثال: Attack on Titan" oninput="updateAdminPreview()">
+              </div>
+              <div class="form-group">
+                <label>التصنيف</label>
+                <select id="inAnimeGenre" class="form-control">
+                  <option value="أكشن">أكشن</option>
+                  <option value="مغامرة">مغامرة</option>
+                  <option value="خيال">خيال</option>
+                  <option value="دراما">دراما</option>
+                  <option value="كوميديا">كوميديا</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>الحالة</label>
+                <select id="inAnimeStatus" class="form-control">
+                  <option value="مستمر">مستمر</option>
+                  <option value="مكتمل">مكتمل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>يوم العرض الأسبوعي</label>
+                <select id="inAnimeDay" class="form-control">
+                  <option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option>
+                  <option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>التقييم (من 10)</label>
+                <input type="number" id="inAnimeRating" class="form-control" value="8.8" step="0.1" min="1" max="10">
+              </div>
+              <div class="form-group">
+                <label>الوصف</label>
+                <textarea id="inAnimeDesc" class="form-control" rows="3" placeholder="نبذة مختصرة..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>رابط صورة الغلاف (اختياري)</label>
+                <input type="url" id="inAnimeCoverUrl" class="form-control" placeholder="https://..." oninput="updateAdminPreview()">
+              </div>
+              <button class="btn-primary" onclick="handleAddAnime()">+ إضافة الأنمي</button>
+            </div>
+
+            <div class="poster-preview-box">
+              <img id="adminPosterPreview" src="" alt="Preview">
+              <input type="file" id="inAnimeCoverFile" accept="image/*" style="display:none" onchange="handleCoverFile(event)">
+              <button class="btn-primary" style="width:100%; justify-content:center; font-size:12px; padding:8px;" onclick="document.getElementById('inAnimeCoverFile').click()">اختيار صورة</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-manage-anime" class="admin-pane">
+          <h2 style="margin-bottom:14px;">إدارة الأنميات</h2>
+          <div class="manage-list" id="manageAnimeList"></div>
+        </div>
+
+        <div id="pane-add-ep" class="admin-pane">
+          <h2 style="margin-bottom:14px;">إضافة حلقة / مقطع</h2>
+          <div class="form-group">
+            <label>الأنمي</label>
+            <select id="epAnimeSelect" class="form-control" onchange="renderAdminEpisodes()"></select>
+          </div>
+          <div class="form-group">
+            <label>عنوان الحلقة أو المقطع</label>
+            <input type="text" id="epTitleInput" class="form-control" placeholder="مثال: الحلقة 1 أو إعلان رسمي">
+          </div>
+          <div class="form-group">
+            <label>رابط الفيديو المباشر (MP4) أو رابط تضمين (Embed URL)</label>
+            <input type="url" id="epUrlInput" class="form-control" placeholder="https://...">
+          </div>
+          <button class="btn-primary" style="margin-bottom:18px;" onclick="handleAddEpisode()">حفظ الحلقة</button>
+          <div class="manage-list" id="manageEpisodesList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<footer>© 2026 NizAnime — منصة عربية لتنظيم ومتابعة الأنمي</footer>
+
+<script>
+function makeArt(subtitle, c1, c2, c3, symbol) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="820" viewBox="0 0 600 820">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="55%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></linearGradient></defs>
+    <rect width="600" height="820" fill="url(#g)"/>
+    <circle cx="300" cy="300" r="170" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+    <text x="300" y="330" text-anchor="middle" font-size="110" fill="#ffffff">${symbol}</text>
+    <text x="300" y="530" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#ffffff">${subtitle}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const DAYS = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+const DEFAULT_ANIME = [
+  { id: 1, title: "Attack on Titan", genre: "أكشن", status: "مكتمل", day: "الأحد", rating: "9.0", desc: "صراع البقاء والحرية خلف الأسوار الشاهقة.", cover: makeArt("ATTACK ON TITAN", "#4a1c40", "#110e1c", "#3b6fa8", "⚔️"), episodes: [] },
+  { id: 2, title: "Naruto Shippuden", genre: "مغامرة", status: "مكتمل", day: "الإثنين", rating: "8.9", desc: "رحلة ناروتو لحماية رفاقه وتحقيق حلمه.", cover: makeArt("NARUTO SHIPPUDEN", "#6e2758", "#120e1d", "#4785b8", "🍥"), episodes: [] },
+  { id: 3, title: "Demon Slayer", genre: "أكشن", status: "مستمر", day: "الأحد", rating: "8.8", desc: "تانجيرو يواجه الشياطين لإنقاذ شقيقته نيزوكو.", cover: makeArt("DEMON SLAYER", "#3b236e", "#0f0d1a", "#67a8db", "🌊"), episodes: [] },
+  { id: 4, title: "One Piece", genre: "مغامرة", status: "مستمر", day: "الأحد", rating: "9.1", desc: "مغامرات لوفي وطاقمه في أعالي البحار.", cover: makeArt("ONE PIECE", "#2f3d7a", "#0e0c1a", "#c95b9e", "🏴‍☠️"), episodes: [] },
+  { id: 5, title: "Jujutsu Kaisen", genre: "خيال", status: "مستمر", day: "الخميس", rating: "8.7", desc: "عالم السحر واللعنات في طوكيو.", cover: makeArt("JUJUTSU KAISEN", "#592278", "#0d0b17", "#7cc6ff", "🔮"), episodes: [] },
+  { id: 6, title: "Spy × Family", genre: "كوميديا", status: "مستمر", day: "السبت", rating: "8.6", desc: "عائلة غير تقليدية في مهمة سرية مليئة بالمواقف الطريفة.", cover: makeArt("SPY × FAMILY", "#782b62", "#120e1c", "#69a5d8", "🕵️"), episodes: [] }
+];
+
+let animeList = JSON.parse(localStorage.getItem("nizanime_v4_data")) || DEFAULT_ANIME;
+let favorites = JSON.parse(localStorage.getItem("nizanime_v4_favs")) || [1, 3];
+let userNotes = JSON.parse(localStorage.getItem("nizanime_v4_notes")) || {};
+let currentSlide = 0;
+let activeGenre = "الكل";
+let activeDay = DAYS[new Date().getDay()];
+let searchQuery = "";
+let currentWatchAnimeId = null;
+let uploadedCoverDataUrl = "";
+
+function saveData() {
+  localStorage.setItem("nizanime_v4_data", JSON.stringify(animeList));
+  localStorage.setItem("nizanime_v4_favs", JSON.stringify(favorites));
+  localStorage.setItem("nizanime_v4_notes", JSON.stringify(userNotes));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function switchView(viewName) {
+  document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("view-" + viewName).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+  if (viewName === "home") renderHome();
+  if (viewName === "catalog") renderCatalog();
+  if (viewName === "favorites") renderFavorites();
+  if (viewName === "admin") renderAdmin();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light-mode");
+  document.getElementById("themeToggle").textContent = document.body.classList.contains("light-mode") ? "☀️" : "🌙";
+}
+
+function handleSearch(val) {
+  searchQuery = val.trim().toLowerCase();
+  renderHome();
+  renderCatalog();
+}
+
+function renderSlider() {
+  const featured = animeList.slice(0, 4);
+  if (!featured.length) return;
+  if (currentSlide >= featured.length) currentSlide = 0;
+  document.getElementById("slidesContainer").innerHTML = featured.map((a, idx) => `
+    <div class="slide ${idx === currentSlide ? "active" : ""}" style="background-image:url('${a.cover}')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-badge">★ ${a.rating}/10 • ${a.genre} • ${a.status}</span>
+        <h2 class="slide-title">${a.title}</h2>
+        <p class="slide-desc">${a.desc}</p>
+        <button class="btn-primary" onclick="openWatch(${a.id})">عرض التفاصيل</button>
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("sliderDots").innerHTML = featured.map((_, idx) => `
+    <button class="dot ${idx === currentSlide ? "active" : ""}" onclick="currentSlide=${idx};renderSlider()"></button>
+  `).join("");
+}
+
+function moveSlide(step) {
+  const count = Math.min(animeList.length, 4);
+  if (!count) return;
+  currentSlide = (currentSlide + step + count) % count;
+  renderSlider();
+}
+
+function buildCardHTML(a) {
+  const isFav = favorites.includes(a.id);
+  return `
+    <article class="anime-card" onclick="openWatch(${a.id})">
+      <div class="card-poster">
+        <img src="${a.cover}" alt="${a.title}">
+        <div class="card-gradient"></div>
+        <div class="card-rating">★ ${a.rating}</div>
+        <div class="card-status">${a.status}</div>
+        <button class="card-fav ${isFav ? "liked" : ""}" onclick="toggleFav(event, ${a.id})">${isFav ? "♥" : "♡"}</button>
+        <div class="card-info">
+          <div class="card-title">${a.title}</div>
+          <div class="card-sub">${a.genre} • ${a.day || "أسبوعي"}</div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderGenrePills(containerId) {
+  const genres = ["الكل", "أكشن", "مغامرة", "خيال", "دراما", "كوميديا"];
+  document.getElementById(containerId).innerHTML = genres.map(g => `
+    <button class="pill ${activeGenre === g ? "active" : ""}" onclick="setGenreFilter('${g}')">${g}</button>
+  `).join("");
+}
+
+function setGenreFilter(g) {
+  activeGenre = g;
+  renderHome();
+  renderCatalog();
+}
+
+function getFilteredAnime() {
+  return animeList.filter(a => {
+    const okGenre = activeGenre === "الكل" || a.genre === activeGenre;
+    const okSearch = !searchQuery || a.title.toLowerCase().includes(searchQuery) || a.desc.toLowerCase().includes(searchQuery);
+    return okGenre && okSearch;
+  });
+}
+
+function renderSchedule() {
+  document.getElementById("daysBar").innerHTML = DAYS.map(d => `
+    <button class="day-btn ${activeDay === d ? "active" : ""}" onclick="activeDay='${d}';renderSchedule()">${d}</button>
+  `).join("");
+  const items = animeList.filter(a => a.day === activeDay);
+  document.getElementById("scheduleList").innerHTML = items.length
+    ? items.map(a => `
+      <div class="schedule-item" onclick="openWatch(${a.id})">
+        <img src="${a.cover}" alt="${a.title}">
+        <div>
+          <strong style="font-size:14px;">${a.title}</strong>
+          <div style="font-size:12px; color:var(--muted);">${a.genre} • ${a.status}</div>
+        </div>
+      </div>
+    `).join("")
+    : `<p style="grid-column:1/-1; color:var(--muted); font-size:13px;">لا توجد أعمال مجدولة لهذا اليوم.</p>`;
+}
+
+function renderHome() {
+  renderSlider();
+  renderGenrePills("homeGenrePills");
+  const list = getFilteredAnime();
+  document.getElementById("homeAnimeGrid").innerHTML = list.length
+    ? list.map(buildCardHTML).join("")
+    : `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px;">لا توجد نتائج مطابقة.</p>`;
+  renderSchedule();
+}
+
+function renderCatalog() {
+  renderGenrePills("catalogGenrePills");
+  document.getElementById("catalogAnimeGrid").innerHTML = getFilteredAnime().map(buildCardHTML).join("");
+}
+
+function renderFavorites() {
+  const favs = animeList.filter(a => favorites.includes(a.id));
+  document.getElementById("favoritesAnimeGrid").innerHTML = favs.length
+    ? favs.map(buildCardHTML).join("")
+    : `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px;">قائمة المفضلة فارغة حالياً.</p>`;
+}
+
+function toggleFav(e, id) {
+  e.stopPropagation();
+  favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+  saveData();
+  renderHome();
+  renderFavorites();
+  showToast("تم تحديث المفضلة");
+}
+
+function openWatch(id) {
+  const anime = animeList.find(a => a.id === id);
+  if (!anime) return;
+  currentWatchAnimeId = id;
+  document.getElementById("watchCrumbTitle").textContent = anime.title;
+  document.getElementById("watchTitle").textContent = anime.title;
+  document.getElementById("watchRating").textContent = anime.rating;
+  document.getElementById("watchStatus").textContent = `• ${anime.status} (${anime.day || "أسبوعي"})`;
+  document.getElementById("watchTags").innerHTML = `<span class="tag">${anime.genre}</span>`;
+  document.getElementById("watchDesc").textContent = anime.desc;
+  document.getElementById("watchPosterImg").src = anime.cover;
+  document.getElementById("userNoteInput").value = userNotes[id] || "";
+  updateWatchFavButton();
+
+  const epGrid = document.getElementById("watchEpisodesGrid");
+  if (anime.episodes.length) {
+    epGrid.innerHTML = anime.episodes.map((ep, i) => `
+      <button class="ep-btn ${i === 0 ? "active" : ""}" onclick="playEpisode(${anime.id}, ${ep.id}, this)">${ep.title}</button>
+    `).join("");
+    playEpisode(anime.id, anime.episodes[0].id, epGrid.querySelector(".ep-btn"));
+  } else {
+    epGrid.innerHTML = `<span style="font-size:13px; color:var(--muted);">لم تُضف حلقات أو مقاطع بعد.</span>`;
+    document.getElementById("nowPlayingLabel").textContent = "صفحة معلومات ومتابعة العمل";
+    document.getElementById("playerContainer").innerHTML = `
+      <div class="player-placeholder" style="background-image:url('${anime.cover}')">
+        <strong style="font-size:17px; margin-bottom:6px;">${anime.title}</strong>
+        <span style="font-size:13px; color:#d0c8e8;">أضف رابط مقطع رسمي أو حلقة من لوحة الإدارة إذا كنت تملك حق عرضها.</span>
+      </div>
+    `;
+  }
+  switchView("watch");
+}
+
+function playEpisode(animeId, epId, btnEl) {
+  const anime = animeList.find(a => a.id === animeId);
+  const ep = anime?.episodes.find(e => e.id === epId);
+  if (!anime || !ep) return;
+  document.querySelectorAll("#watchEpisodesGrid .ep-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  document.getElementById("nowPlayingLabel").textContent = `${anime.title} — ${ep.title}`;
+  const container = document.getElementById("playerContainer");
+  if (!ep.url) {
+    container.innerHTML = `<div class="player-placeholder" style="background-image:url('${anime.cover}')"><span>لا يوجد رابط مرفق لهذا العنصر.</span></div>`;
+    return;
+  }
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(ep.url)) {
+    container.innerHTML = `<video src="${ep.url}" controls playsinline poster="${anime.cover}"></video>`;
+  } else {
+    container.innerHTML = `<iframe src="${ep.url}" allowfullscreen></iframe>`;
+  }
+}
+
+function toggleCurrentWatchFav() {
+  if (!currentWatchAnimeId) return;
+  favorites = favorites.includes(currentWatchAnimeId)
+    ? favorites.filter(x => x !== currentWatchAnimeId)
+    : [...favorites, currentWatchAnimeId];
+  saveData();
+  updateWatchFavButton();
+  showToast("تم تحديث المفضلة");
+}
+
+function updateWatchFavButton() {
+  const btn = document.getElementById("watchFavBtn");
+  const isFav = favorites.includes(currentWatchAnimeId);
+  btn.classList.toggle("active", isFav);
+  btn.textContent = isFav ? "♥ في قائمة المفضلة" : "♡ إضافة إلى المفضلة";
+}
+
+function saveUserNote(val) {
+  if (!currentWatchAnimeId) return;
+  userNotes[currentWatchAnimeId] = val;
+  saveData();
+}
+
+function switchAdminPane(paneId, btnEl) {
+  document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+  document.getElementById(paneId).classList.add("active");
+  document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderAdmin();
+}
+
+function renderAdmin() {
+  document.getElementById("statTotalAnime").textContent = animeList.length;
+  document.getElementById("statTotalEps").textContent = animeList.reduce((acc, a) => acc + a.episodes.length, 0);
+  document.getElementById("statTotalFavs").textContent = favorites.length;
+  updateAdminPreview();
+
+  document.getElementById("manageAnimeList").innerHTML = animeList.map(a => `
+    <div class="manage-item">
+      <div><strong>${a.title}</strong> <span style="font-size:12px; color:var(--muted);">(${a.genre} • ${a.status})</span></div>
+      <button class="btn-danger" onclick="deleteAnime(${a.id})">حذف</button>
+    </div>
+  `).join("");
+
+  const sel = document.getElementById("epAnimeSelect");
+  const prev = sel.value;
+  sel.innerHTML = animeList.map(a => `<option value="${a.id}">${a.title}</option>`).join("");
+  if (prev && animeList.some(a => a.id == prev)) sel.value = prev;
+  renderAdminEpisodes();
+}
+
+function updateAdminPreview() {
+  const title = document.getElementById("inAnimeTitle").value.trim() || "NEW ANIME";
+  const url = document.getElementById("inAnimeCoverUrl").value.trim();
+  document.getElementById("adminPosterPreview").src = uploadedCoverDataUrl || url || makeArt(title.toUpperCase(), "#45217a", "#17132b", "#69a5d8", "✨");
+}
+
+function handleCoverFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { uploadedCoverDataUrl = e.target.result; updateAdminPreview(); };
+  reader.readAsDataURL(file);
+}
+
+function handleAddAnime() {
+  const title = document.getElementById("inAnimeTitle").value.trim();
+  if (!title) { showToast("اكتب اسم الأنمي أولاً"); return; }
+  const genre = document.getElementById("inAnimeGenre").value;
+  const status = document.getElementById("inAnimeStatus").value;
+  const day = document.getElementById("inAnimeDay").value;
+  const rating = document.getElementById("inAnimeRating").value || "8.5";
+  const desc = document.getElementById("inAnimeDesc").value.trim() || "عمل مضاف إلى مكتبة NizAnime.";
+  const url = document.getElementById("inAnimeCoverUrl").value.trim();
+  const cover = uploadedCoverDataUrl || url || makeArt(title.toUpperCase(), "#45217a", "#17132b", "#69a5d8", "✨");
+
+  animeList.unshift({ id: Date.now(), title, genre, status, day, rating, desc, cover, episodes: [] });
+  ["inAnimeTitle", "inAnimeDesc", "inAnimeCoverUrl"].forEach(id => document.getElementById(id).value = "");
+  uploadedCoverDataUrl = "";
+  saveData();
+  renderAdmin();
+  showToast("تمت إضافة الأنمي بنجاح");
+}
+
+function deleteAnime(id) {
+  if (!confirm("هل تريد حذف هذا الأنمي؟")) return;
+  animeList = animeList.filter(a => a.id !== id);
+  favorites = favorites.filter(x => x !== id);
+  saveData();
+  renderAdmin();
+  showToast("تم الحذف");
+}
+
+function renderAdminEpisodes() {
+  const animeId = Number(document.getElementById("epAnimeSelect").value);
+  const anime = animeList.find(a => a.id === animeId);
+  const box = document.getElementById("manageEpisodesList");
+  if (!anime || !anime.episodes.length) {
+    box.innerHTML = `<p style="font-size:13px; color:var(--muted);">لا توجد عناصر مضافة لهذا الأنمي.</p>`;
+    return;
+  }
+  box.innerHTML = anime.episodes.map(ep => `
+    <div class="manage-item">
+      <div><strong>${ep.title}</strong><div style="font-size:12px; color:var(--muted);">${ep.url || "بدون رابط"}</div></div>
+      <button class="btn-danger" onclick="deleteEpisode(${anime.id}, ${ep.id})">حذف</button>
+    </div>
+  `).join("");
+}
+
+function handleAddEpisode() {
+  const animeId = Number(document.getElementById("epAnimeSelect").value);
+  const anime = animeList.find(a => a.id === animeId);
+  const title = document.getElementById("epTitleInput").value.trim();
+  const url = document.getElementById("epUrlInput").value.trim();
+  if (!anime || !title) { showToast("اختر الأنمي وأدخل العنوان"); return; }
+  anime.episodes.push({ id: Date.now(), title, url });
+  document.getElementById("epTitleInput").value = "";
+  document.getElementById("epUrlInput").value = "";
+  saveData();
+  renderAdmin();
+  showToast("تم الحفظ");
+}
+
+function deleteEpisode(animeId, epId) {
+  const anime = animeList.find(a => a.id === animeId);
+  if (!anime) return;
+  anime.episodes = anime.episodes.filter(e => e.id !== epId);
+  saveData();
+  renderAdmin();
+  showToast("تم الحذف");
+}
+
+function resetAllData() {
+  if (!confirm("استعادة البيانات الافتراضية؟")) return;
+  localStorage.removeItem("nizanime_v4_data");
+  localStorage.removeItem("nizanime_v4_favs");
+  localStorage.removeItem("nizanime_v4_notes");
+  animeList = JSON.parse(JSON.stringify(DEFAULT_ANIME));
+  favorites = [1, 3];
+  userNotes = {};
+  renderAdmin();
+  showToast("تمت الاستعادة");
+}
+
+renderHome();
+</script>
+</body>
+</html>
